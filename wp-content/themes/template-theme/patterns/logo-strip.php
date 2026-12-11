@@ -16,19 +16,19 @@
 	<!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:image {"width":"120px"} -->
-		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
+		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
 		<!-- /wp:image -->
 		<!-- wp:image {"width":"120px"} -->
-		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
+		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
 		<!-- /wp:image -->
 		<!-- wp:image {"width":"120px"} -->
-		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
+		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
 		<!-- /wp:image -->
 		<!-- wp:image {"width":"120px"} -->
-		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
+		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
 		<!-- /wp:image -->
 		<!-- wp:image {"width":"120px"} -->
-		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
+		<figure class="wp-block-image is-resized"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="Client logo" style="width:120px;height:auto"/></figure>
 		<!-- /wp:image -->
 	</div>
 	<!-- /wp:group -->

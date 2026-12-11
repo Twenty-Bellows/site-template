@@ -12,7 +12,7 @@
 <!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group">
 	<!-- wp:image {"aspectRatio":"4/5","scale":"cover","metadata":{"name":"photo","bindings":{"__default":{"source":"core/pattern-overrides"}}}} -->
-	<figure class="wp-block-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="" style="aspect-ratio:4/5;object-fit:cover"/><figcaption class="wp-element-caption"></figcaption></figure>
+	<figure class="wp-block-image"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="" style="aspect-ratio:4/5;object-fit:cover"/><figcaption class="wp-element-caption"></figcaption></figure>
 	<!-- /wp:image -->
 	<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 	<div class="wp-block-group">

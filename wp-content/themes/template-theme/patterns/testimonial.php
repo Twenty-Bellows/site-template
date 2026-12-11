@@ -20,7 +20,7 @@
 	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 	<div class="wp-block-group">
 		<!-- wp:image {"width":"48px","aspectRatio":"1","scale":"cover","className":"is-style-rounded","metadata":{"name":"avatar","bindings":{"__default":{"source":"core/pattern-overrides"}}}} -->
-		<figure class="wp-block-image is-resized is-style-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt="" style="aspect-ratio:1;object-fit:cover;width:48px;height:auto"/><figcaption class="wp-element-caption"></figcaption></figure>
+		<figure class="wp-block-image is-resized is-style-rounded"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt="" style="aspect-ratio:1;object-fit:cover;width:48px;height:auto"/><figcaption class="wp-element-caption"></figcaption></figure>
 		<!-- /wp:image -->
 		<!-- wp:group {"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group">

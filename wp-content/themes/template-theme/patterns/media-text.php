@@ -25,10 +25,10 @@
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->
-	</div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt=""/></figure></div>
+	</div><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt=""/></figure></div>
 	<!-- /wp:media-text -->
 	<!-- wp:media-text {"align":"wide","mediaType":"image","verticalAlignment":"center"} -->
-	<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.svg' ) ); ?>" alt=""/></figure><div class="wp-block-media-text__content">
+	<div class="wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center"><figure class="wp-block-media-text__media"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/placeholder.png' ) ); ?>" alt=""/></figure><div class="wp-block-media-text__content">
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading">Eiusmod tempor incididunt ut labore</h2>
 	<!-- /wp:heading -->

@@ -336,7 +336,7 @@
 		},
 		"typography": {
 			"fontFamily": "var(--wp--preset--font-family--body)",
-			"fontSize": "clamp(1rem, 1rem, 1rem)",
+			"fontSize": "19px",
 			"lineHeight": "1.6"
 		}
 	},
