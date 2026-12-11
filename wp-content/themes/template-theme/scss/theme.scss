@@ -1,8 +1,9 @@
 // Site wide theme styles go here.
 //
-// A block style variation carries its own CSS in ../styles/{slug}.json. Only
-// what a variation cannot hold lands here (an at-rule such as @media or
-// @keyframes), as a partial under styles/ scoped to the variation's
-// is-style-* class — and every partial must be listed here or it ships
-// without any CSS.
-@use 'styles/columns-invert-stack';
+// A block style variation carries its own CSS in ../styles/{slug}.json,
+// including what changes at the theme's breakpoints (its "@mobile" and
+// "@tablet" states, built from settings.viewport in theme.json). Only what a
+// variation cannot hold lands here (@keyframes, or a media query at some other
+// width), as a partial under styles/ scoped to the variation's is-style-*
+// class — and every partial must be listed here with @use or it ships without
+// any CSS.

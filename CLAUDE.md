@@ -44,10 +44,10 @@ project is built — see [Pattern Builder](#pattern-builder).
   blocks and theme presets, not placed in any template)
 - **src/**: Source files (JavaScript and SCSS entry)
 - **scss/**: SCSS source compiled to build/. Holds only what a block style variation's JSON
-  cannot (an `@media` or `@keyframes` at-rule), as a partial under scss/styles/ imported
-  from scss/theme.scss
+  cannot (`@keyframes`, or a media query at a width other than the theme's breakpoints), as
+  a partial under scss/styles/ imported from scss/theme.scss. The template ships none.
 - **styles/**: Block style variations (`*.json` with `blockTypes`) — each registers the
-  variation and carries its styles and CSS
+  variation and carries its styles and CSS, including its `@mobile` / `@tablet` states
 - **build/**: Compiled CSS and JavaScript output
 - **theme.json**: Global styles and settings configuration
 - **functions.php**: Removes core block patterns, enqueues `build/index.css` (front end and
@@ -189,25 +189,34 @@ Put a look in the first place that can hold it:
    `style["@tablet"]` / `style["@mobile"]`, not in a media query.
 3. **A block style variation's styles** (`styles/{slug}.json`) — a named look.
 4. **The variation's `css`** — pseudo-elements, transforms, hover states, for its own block only.
-5. **The theme stylesheet (SCSS)**, last, for what none of those can hold (`@keyframes`,
-   `@media`, `::selection`, a focus ring), scoped to a variation's `is-style-*` class or an
-   element. Say what you put there and why in the handoff.
+   What changes at the theme's breakpoints goes in the variation's `@mobile` / `@tablet` states.
+5. **The theme stylesheet (SCSS)**, last, for what none of those can hold (`@keyframes`, a
+   media query at some other width, `::selection`, a focus ring), scoped to a variation's
+   `is-style-*` class or an element. Say what you put there and why in the handoff.
 
 Never invent a `className` and style it from a stylesheet: the look is invisible in the editor
 and nobody can apply it. If a look needs a name, it is a variation.
 
 #### Custom Block Styles
 - **Register as JSON**: Add a file under the theme's `styles/` directory with `slug`,
-  `title`, and `blockTypes` (see [styles/video-rounded-corners.json](wp-content/themes/template-theme/styles/video-rounded-corners.json)).
-  `register_block_style()` in PHP remains available for plugin-registered styles.
+  `title`, `blockTypes`, and `styles` (see [styles/video-rounded-corners.json](wp-content/themes/template-theme/styles/video-rounded-corners.json)).
+  WordPress skips a file whose `styles` is missing or empty: the variation never registers
+  and never appears in the editor. `register_block_style()` in PHP remains available for
+  plugin-registered styles.
 - **Style in the JSON**: use `styles` properties first and `styles.css` for the rest (see
   *Where a Look Goes*). Variation CSS is a declaration list followed by nested rules anchored on
   `&`, with no comments, `@media`/`@keyframes`, `url()`, or `,` in a selector, and it styles one
   block only — blocks inside the variation are styled through its `blocks` entries.
-- **At-rules go to SCSS**: when a variation needs `@media` or `@keyframes`, put them in a
-  matching `scss/styles/_<slug>.scss` partial imported from `scss/theme.scss`, scoped to
-  `.is-style-<slug>` (see [_columns-invert-stack.scss](wp-content/themes/template-theme/scss/styles/_columns-invert-stack.scss)).
-  A partial that is not imported ships with no CSS at all.
+- **Breakpoints stay in the JSON**: `styles["@mobile"]` and `styles["@tablet"]` take the same
+  properties and `css` as `styles`, and WordPress builds their media queries from
+  `settings.viewport` in theme.json (see [styles/columns-invert-stack.json](wp-content/themes/template-theme/styles/columns-invert-stack.json)).
+  With `mobile` set, `@tablet` covers only the range above it, so a rule for every narrow
+  width goes in both. Core blocks' own CSS does not follow `settings.viewport`: columns stack
+  at a hard-coded 781px whatever `tablet` is set to.
+- **Other at-rules go to SCSS**: when a variation needs `@keyframes` or a media query at some
+  other width, put it in a matching `scss/styles/_<slug>.scss` partial imported from
+  `scss/theme.scss`, scoped to `.is-style-<slug>`. A partial that is not imported ships with
+  no CSS at all.
 - **Naming**: Use kebab-case slugs that describe the visual treatment (e.g., `rounded-corners`, `bordered`, `fade-up`).
 - **Motion** is a variation too: `is-style-fade-up`, `is-style-reveal-on-scroll`, etc., with the
   keyframes in SCSS and a `prefers-reduced-motion` guard (already in `style.css`).

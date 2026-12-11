@@ -3,5 +3,13 @@
 	"version": 3,
 	"title": "Invert Stack",
 	"slug": "invert-stack",
-	"blockTypes": [ "core/columns" ]
+	"blockTypes": [ "core/columns" ],
+	"styles": {
+		"@mobile": {
+			"css": "&:not(.is-not-stacked-on-mobile){flex-direction:column-reverse;}"
+		},
+		"@tablet": {
+			"css": "&:not(.is-not-stacked-on-mobile){flex-direction:column-reverse;}"
+		}
+	}
 }
