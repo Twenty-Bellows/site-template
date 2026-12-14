@@ -43,9 +43,11 @@ project is built — see [Pattern Builder](#pattern-builder).
   the part shells, registered with `Inserter: no`) and kitchen-sink.php (a showcase of core
   blocks and theme presets, not placed in any template)
 - **src/**: Source files (JavaScript and SCSS entry)
-- **scss/**: SCSS source compiled to build/. Holds only what a block style variation's JSON
-  cannot (`@keyframes`, or a media query at a width other than the theme's breakpoints), as
-  a partial under scss/styles/ imported from scss/theme.scss. The template ships none.
+- **scss/**: SCSS source compiled to build/. theme.scss has the baseline CSS every site ships
+  (the `prefers-reduced-motion` block and the footer margin reset). Beyond that it holds only
+  what a block style variation's JSON cannot (`@keyframes`, or a media query at a width other
+  than the theme's breakpoints), as a partial under scss/styles/ imported from
+  scss/theme.scss. The template ships no partials.
 - **styles/**: Block style variations (`*.json` with `blockTypes`) — each registers the
   variation and carries its styles and CSS, including its `@mobile` / `@tablet` states
 - **build/**: Compiled CSS and JavaScript output
@@ -53,9 +55,8 @@ project is built — see [Pattern Builder](#pattern-builder).
 - **functions.php**: Removes core block patterns, enqueues `build/index.css` (front end and
   editor, via `enqueue_block_assets`) and `build/index.js` (front end only, deferred), and
   allows SVG uploads for administrators
-- **style.css**: Theme metadata, plus the baseline CSS every site ships (the
-  `prefers-reduced-motion` block and the footer margin reset) — WordPress auto-enqueues it
-  on the front end and in the editor
+- **style.css**: Theme metadata only. WordPress reads its header and never loads the file, so
+  CSS in it does nothing. Put CSS in scss/theme.scss instead.
 
 ### Plugin Structure (wp-content/plugins/template-plugin/)
 - **template-plugin.php**: Main plugin file — auto-loads `imports/`, enqueues the plugin
@@ -219,7 +220,7 @@ and nobody can apply it. If a look needs a name, it is a variation.
   no CSS at all.
 - **Naming**: Use kebab-case slugs that describe the visual treatment (e.g., `rounded-corners`, `bordered`, `fade-up`).
 - **Motion** is a variation too: `is-style-fade-up`, `is-style-reveal-on-scroll`, etc., with the
-  keyframes in SCSS and a `prefers-reduced-motion` guard (already in `style.css`).
+  keyframes in SCSS and a `prefers-reduced-motion` guard (already in `scss/theme.scss`).
 
 ### PHP Coding Standards
 
