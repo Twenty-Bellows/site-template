@@ -111,7 +111,7 @@ Motion is a design system element like color and typography — it should be int
 variation (`styles/{slug}.json`, applied as `is-style-{slug}`), with its declarations in the
 variation's `css` and any `@keyframes` in the theme's SCSS. Do not invent `className` hooks
 styled from a stylesheet. The `block-themes` skill has the pattern and a scroll-reveal
-example, and `prefers-reduced-motion` is already handled in the theme's `style.css`.
+example, and `prefers-reduced-motion` is already handled in the theme's `scss/theme.scss`.
 
 **Orchestration guidance:**
 - **Pick 2-3 motion techniques per site** and use them consistently, subtly — don't scatter every technique across a single page

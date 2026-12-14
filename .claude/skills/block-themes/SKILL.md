@@ -56,7 +56,7 @@ Written against WordPress 7.1. What that means for theme work:
 ```
 theme-slug/
 ├── theme.json           # Central configuration file
-├── style.css            # Theme metadata + baseline CSS
+├── style.css            # Theme metadata only
 ├── functions.php        # Asset enqueuing, pattern categories
 ├── templates/           # Block templates (index.html is required)
 ├── parts/               # Template parts: one-line shells that place a pattern
@@ -181,8 +181,8 @@ assets, localized text and the pattern tooling:
 - The header and footer patterns carry `Inserter: no`.
 - Header: a Wide or Regular group, `site-title` (`level: 0` so it renders `<p>`, not
   `<h1>`) and `navigation` in a flex row, padded top and bottom only.
-- Footer: matching or complementing the header. Include the footer margin reset in
-  `style.css`.
+- Footer: matching or complementing the header. Include the footer margin reset
+  (see *Baseline CSS*).
 
 ## Block Patterns
 
@@ -285,8 +285,8 @@ add_action( 'init', function () {
 } );
 ```
 
-In a theme with no build step, enqueue `get_stylesheet_uri()` instead (WordPress
-already auto-enqueues `style.css`, so enqueue it only if the editor needs it too).
+In a theme with no build step, put the CSS in a file of its own, such as
+`assets/css/theme.css`, and enqueue that the same way. Don't use `style.css` for it.
 
 ### Security
 
@@ -297,9 +297,8 @@ already auto-enqueues `style.css`, so enqueue it only if the editor needs it too
 
 ## style.css
 
-Theme metadata, plus the small baseline CSS every theme ships: the
-`prefers-reduced-motion` block and the footer margin reset. WordPress auto-enqueues it on
-the front end and in the editor.
+Theme metadata only. WordPress reads the header and never loads the file for a block
+theme, so CSS in it does nothing.
 
 ```css
 /*
@@ -314,7 +313,14 @@ License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: theme-slug
 */
+```
 
+## Baseline CSS
+
+Every theme ships this small amount of CSS in the stylesheet it enqueues. In this repo
+that's `scss/theme.scss`, which builds to `build/index.css`.
+
+```css
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -433,7 +439,7 @@ if ( targets.length && 'IntersectionObserver' in window ) {
 }
 ```
 
-Respect `prefers-reduced-motion` (already in `style.css`). Not every element needs
+Respect `prefers-reduced-motion` (already in `scss/theme.scss`). Not every element needs
 motion. Prioritize the hero entrance, scroll reveals on major sections, interactive
 cards and buttons, and one or two decorative ambient animations. Staggering children
 means reaching into blocks inside a variation, which a variation cannot do; give each
